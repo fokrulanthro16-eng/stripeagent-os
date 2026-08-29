@@ -20,6 +20,36 @@
 
 ---
 
+## 📸 Presentation Media & UI Showcase
+
+<div align="center">
+
+### 1. Windows X-Lite Desktop OS Overview
+*Multi-panel floating glassmorphic desktop environment with live top status HUD and app dock.*
+<img src="screenshots/01_desktop_os_overview.png" alt="StripeAgent-OS Desktop Overview" width="95%" />
+
+<br/><br/>
+
+### 2. 3-Agent Swarm Auction & Audio Reactive Waveform
+*Agent-Alpha, Agent-Beta, and Agent-Gamma in real-time bidding war arbitrated by Gemini 1.5 Flash.*
+<img src="screenshots/02_agent_swarm_bidding.png" alt="Agent Swarm Auction & Waveform" width="95%" />
+
+<br/><br/>
+
+### 3. Stripe Escrow Vault & 3D Machine Card with 90/10 Split
+*Ephemeral pre-auth hold, dynamic security keys, real-time spend velocity, and automated platform revenue distribution.*
+<img src="screenshots/03_stripe_escrow_vault.png" alt="Stripe Escrow Vault & Virtual Machine Card" width="95%" />
+
+<br/><br/>
+
+### 4. Cryptographic ZK-Receipt & Scannable QR Verification
+*Groth16 ZK-SNARK settlement proof with SHA-256 state root and nullifier hash.*
+<img src="screenshots/04_zk_receipt_telemetry.png" alt="ZK-Receipt & QR Verification" width="95%" />
+
+</div>
+
+---
+
 ## ⚡ Executive Summary & Problem Statement
 
 Modern AI systems are rapidly evolving from isolated chatbots into **collaborative autonomous swarms**. However, autonomous agent collaboration faces a critical bottleneck: **The Payment Layer**.
@@ -101,6 +131,7 @@ stripeagent-os/
 │   ├── gemini_negotiator.py    # 3-Agent Swarm Auction & Gemini Micro-Arbiter Engine
 │   ├── stripe_engine.py        # Stripe Customer, Ephemeral Key & 90/10 Micro-Settlement Engine
 │   ├── main.py                 # FastAPI Application Server with CORS & OpenAPI 3.1
+│   ├── capture_screenshots.py  # Automated Playwright presentation screenshot engine
 │   └── requirements.txt        # Backend Python Dependencies
 ├── frontend/
 │   ├── app/
@@ -114,10 +145,17 @@ stripeagent-os/
 │   │   ├── StripeVault.tsx     # 3D Flip Virtual Card, Ephemeral Key Vault & Velocity Gauge
 │   │   ├── TelemetryMatrix.tsx # Live Micro-Billing Ledger, 90/10 Split & Webhook Simulator
 │   │   ├── SdkGenerator.tsx    # Interactive 3-Line SDK Code Playground (Python, TS, cURL)
-│   │   └── ZkReceiptModal.tsx  # Cryptographic ZK-Receipt with Scannable QR Proof
+│   │   ├── ZkReceiptModal.tsx  # Cryptographic ZK-Receipt with Scannable QR Proof
+│   │   └── PitchDeckSnapshotModal.tsx # Presentation-ready 4K Pitch Deck view
 │   ├── package.json
 │   ├── tailwind.config.ts
 │   └── tsconfig.json
+├── screenshots/                # High-resolution UI showcase media
+│   ├── 01_desktop_os_overview.png
+│   ├── 02_agent_swarm_bidding.png
+│   ├── 03_stripe_escrow_vault.png
+│   └── 04_zk_receipt_telemetry.png
+├── HACKATHON_WINNING_DOSSIER.md # Executive hackathon pitch & judging criteria dossier
 └── README.md
 ```
 
@@ -310,4 +348,4 @@ curl -X POST "http://localhost:8000/api/stripe/settle-micro-task" \
 
 - **License**: MIT Open Source License.
 - **Built for**: Google Gemini & Stripe AI Micro-Economics Hackathon 2026.
-- **Crafted with**: Passion for Autonomous AI Economics, Cyberpunk Minimalism, and Institutional FinTech.
+- **Dossier**: See [HACKATHON_WINNING_DOSSIER.md](HACKATHON_WINNING_DOSSIER.md) for full pitch & technical audit.

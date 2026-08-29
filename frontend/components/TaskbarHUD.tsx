@@ -30,19 +30,19 @@ import {
 interface TaskbarHUDProps {
   activeWindows: { [key: string]: boolean };
   minimizedWindows: { [key: string]: boolean };
-  selectedCurrency: string;
-  onCurrencyChange: (curr: string) => void;
-  voiceEnabled: boolean;
-  onToggleVoice: () => void;
-  circuitBreakerTripped: boolean;
-  onToggleAnomalySpike: () => void;
-  liveTps: number;
-  onOpenPitchDeck: () => void;
+  selectedCurrency?: string;
+  onCurrencyChange?: (curr: string) => void;
+  voiceEnabled?: boolean;
+  onToggleVoice?: () => void;
+  circuitBreakerTripped?: boolean;
+  onToggleAnomalySpike?: () => void;
+  liveTps?: number;
+  onOpenPitchDeck?: () => void;
   onToggleWindow: (id: string) => void;
   onRunAutonomousPipeline: () => void;
   onResetDemo: () => void;
   isPipelineRunning: boolean;
-  walletBalances: {
+  walletBalances?: {
     agentA: number;
     agentB: number;
     agentGamma: number;
@@ -55,19 +55,26 @@ interface TaskbarHUDProps {
 export const TaskbarHUD: React.FC<TaskbarHUDProps> = ({
   activeWindows,
   minimizedWindows,
-  selectedCurrency,
-  onCurrencyChange,
-  voiceEnabled,
-  onToggleVoice,
-  circuitBreakerTripped,
-  onToggleAnomalySpike,
-  liveTps,
-  onOpenPitchDeck,
+  selectedCurrency = "USD",
+  onCurrencyChange = () => {},
+  voiceEnabled = false,
+  onToggleVoice = () => {},
+  circuitBreakerTripped = false,
+  onToggleAnomalySpike = () => {},
+  liveTps = 0.0,
+  onOpenPitchDeck = () => {},
   onToggleWindow,
   onRunAutonomousPipeline,
   onResetDemo,
   isPipelineRunning,
-  walletBalances,
+  walletBalances = {
+    agentA: 250.0,
+    agentB: 84.5,
+    agentGamma: 140.0,
+    treasury: 32.4,
+    gasCeiling: 75.0,
+    totalSpent: 0.0,
+  },
 }) => {
   const [timeStr, setTimeStr] = useState<string>("");
   const [rpcPing, setRpcPing] = useState<number>(8.8);
@@ -228,19 +235,19 @@ export const TaskbarHUD: React.FC<TaskbarHUDProps> = ({
           {/* Agent Alpha */}
           <div className="hidden sm:flex items-center space-x-1 text-gray-300 bg-white/5 border border-white/10 px-2 py-0.5 rounded-md">
             <span className="text-gray-400 text-[10px]">Alpha:</span>
-            <span className="text-neon-cyan font-bold">${walletBalances.agentA.toFixed(2)}</span>
+            <span className="text-neon-cyan font-bold">${(walletBalances?.agentA ?? 250).toFixed(2)}</span>
           </div>
 
           {/* Agent Gamma */}
           <div className="hidden md:flex items-center space-x-1 text-gray-300 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-md">
             <span className="text-emerald-400 text-[10px]">Gamma:</span>
-            <span className="text-neon-mint font-bold">${walletBalances.agentGamma.toFixed(2)}</span>
+            <span className="text-neon-mint font-bold">${(walletBalances?.agentGamma ?? 140).toFixed(2)}</span>
           </div>
 
           {/* Treasury */}
           <div className="hidden lg:flex items-center space-x-1 text-gray-300 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-md">
             <span className="text-amber-400 text-[10px]">Treasury:</span>
-            <span className="text-neon-amber font-bold">${walletBalances.treasury.toFixed(2)}</span>
+            <span className="text-neon-amber font-bold">${(walletBalances?.treasury ?? 32.4).toFixed(2)}</span>
           </div>
 
           <button
