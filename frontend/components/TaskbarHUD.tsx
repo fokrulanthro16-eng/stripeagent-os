@@ -23,7 +23,8 @@ import {
   Globe,
   DollarSign,
   TrendingDown,
-  Gauge
+  Gauge,
+  Camera
 } from "lucide-react";
 
 interface TaskbarHUDProps {
@@ -36,6 +37,7 @@ interface TaskbarHUDProps {
   circuitBreakerTripped: boolean;
   onToggleAnomalySpike: () => void;
   liveTps: number;
+  onOpenPitchDeck: () => void;
   onToggleWindow: (id: string) => void;
   onRunAutonomousPipeline: () => void;
   onResetDemo: () => void;
@@ -60,6 +62,7 @@ export const TaskbarHUD: React.FC<TaskbarHUDProps> = ({
   circuitBreakerTripped,
   onToggleAnomalySpike,
   liveTps,
+  onOpenPitchDeck,
   onToggleWindow,
   onRunAutonomousPipeline,
   onResetDemo,
@@ -113,8 +116,8 @@ export const TaskbarHUD: React.FC<TaskbarHUDProps> = ({
       {/* TOP SYSTEM HUD BAR                         */}
       {/* ========================================= */}
       <header className="fixed top-0 left-0 right-0 h-10 bg-[#0D1117]/95 backdrop-blur-xl border-b border-white/10 px-3 sm:px-4 flex items-center justify-between z-50 text-xs select-none">
-        {/* Left: OS Brand & Circuit Breaker */}
-        <div className="flex items-center space-x-2.5 sm:space-x-3">
+        {/* Left: OS Brand & Pitch Deck Exporter */}
+        <div className="flex items-center space-x-2 sm:space-x-3">
           <div className="flex items-center space-x-1.5">
             <div className="w-5 h-5 rounded bg-gradient-to-tr from-cyan-400 via-indigo-500 to-emerald-400 flex items-center justify-center shadow-neon-cyan">
               <Zap size={12} className="text-black font-black" />
@@ -128,6 +131,16 @@ export const TaskbarHUD: React.FC<TaskbarHUDProps> = ({
           </div>
 
           <div className="h-4 w-px bg-white/10 hidden md:block" />
+
+          {/* Instant Pitch Deck Snapshot Button */}
+          <button
+            onClick={onOpenPitchDeck}
+            className="flex items-center space-x-1 px-2.5 py-0.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-neon-cyan text-[10px] font-mono font-bold transition-all shadow-neon-cyan"
+            title="Open High-Res Presentation Pitch Deck Snapshot"
+          >
+            <Camera size={11} />
+            <span>📸 Pitch Deck Snapshot</span>
+          </button>
 
           {/* Autonomous Circuit Breaker Anomaly Trigger */}
           <button
@@ -151,13 +164,6 @@ export const TaskbarHUD: React.FC<TaskbarHUDProps> = ({
               </>
             )}
           </button>
-
-          {/* Live TPS Counter */}
-          <div className="hidden xl:flex items-center space-x-1.5 bg-black/40 border border-white/10 px-2 py-0.5 rounded-lg text-[10px] font-mono">
-            <Gauge size={11} className="text-neon-cyan" />
-            <span className="text-gray-400">Live TPS:</span>
-            <span className="text-neon-cyan font-bold">{liveTps.toFixed(1)}/s</span>
-          </div>
 
           {/* Cross-Border FX Selector */}
           <div className="hidden lg:flex items-center space-x-1 bg-black/40 border border-white/10 px-1.5 py-0.5 rounded-lg">
@@ -297,9 +303,11 @@ export const TaskbarHUD: React.FC<TaskbarHUDProps> = ({
         <div className="flex items-center space-x-3 text-[11px] text-gray-400 font-mono">
           <div className="hidden sm:flex items-center space-x-1.5 text-emerald-400">
             <CheckCircle2 size={12} />
-            <span className="text-gray-300">99.4% Latency Reduction</span>
+            <span className="text-gray-300">PCI-DSS Level 1 Enclave</span>
             <span className="text-gray-500">|</span>
-            <span className="text-neon-cyan font-bold">Gas Savings: $0.0012/call</span>
+            <span className="text-cyan-400">SOC2 Type II Simulation</span>
+            <span className="text-gray-500">|</span>
+            <span className="text-neon-amber font-bold">Gas Savings: $0.0012/call</span>
           </div>
           <div className="h-3 w-px bg-white/10" />
           <div className="flex items-center space-x-1 text-gray-300">

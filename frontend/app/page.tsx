@@ -21,7 +21,8 @@ import {
   AlertTriangle,
   RotateCcw,
   CheckCircle2,
-  Lock
+  Lock,
+  Camera
 } from "lucide-react";
 import { WindowFrame } from "@/components/WindowFrame";
 import { TaskbarHUD } from "@/components/TaskbarHUD";
@@ -30,6 +31,7 @@ import { StripeVault } from "@/components/StripeVault";
 import { TelemetryMatrix, MicroTx, WebhookLogItem } from "@/components/TelemetryMatrix";
 import { SdkGenerator } from "@/components/SdkGenerator";
 import { ZkReceiptModal } from "@/components/ZkReceiptModal";
+import { PitchDeckSnapshotModal } from "@/components/PitchDeckSnapshotModal";
 
 // FX Rates Table
 const FX_MAP: Record<string, { symbol: string; rate: number }> = {
@@ -71,9 +73,10 @@ export default function DesktopOS() {
   const [circuitBreakerTripped, setCircuitBreakerTripped] = useState<boolean>(false);
   const [liveTps, setLiveTps] = useState<number>(0.0);
 
-  // ZK-Receipt Modal State
+  // Modal States
   const [zkModalOpen, setZkModalOpen] = useState(false);
   const [activeZkData, setActiveZkData] = useState<any | null>(null);
+  const [pitchDeckOpen, setPitchDeckOpen] = useState(false);
 
   // Protocol Simulation & Data State
   const [transcript, setTranscript] = useState<any[]>([]);
@@ -670,6 +673,10 @@ export default function DesktopOS() {
         circuitBreakerTripped={circuitBreakerTripped}
         onToggleAnomalySpike={handleToggleAnomaly}
         liveTps={liveTps}
+        onOpenPitchDeck={() => {
+          playCyberSfx("click");
+          setPitchDeckOpen(true);
+        }}
         onToggleWindow={toggleWindow}
         onRunAutonomousPipeline={runAutonomousPipeline}
         onResetDemo={handleReset}
@@ -790,6 +797,26 @@ export default function DesktopOS() {
         isOpen={zkModalOpen}
         onClose={() => setZkModalOpen(false)}
         zkData={activeZkData}
+      />
+
+      {/* Pitch Deck Snapshot Modal */}
+      <PitchDeckSnapshotModal
+        isOpen={pitchDeckOpen}
+        onClose={() => setPitchDeckOpen(false)}
+        metrics={{
+          totalSettled: transactions.reduce((acc, tx) => acc + (tx.amount_usd || 0), 0),
+          providerYield: revenueSplit.providerYieldUsd,
+          treasuryFee: revenueSplit.treasuryFeeUsd,
+          latencyMs: 84.2,
+          winningRate: 0.0029,
+          currencySymbol: currencyInfo.symbol,
+          currencyCode: selectedCurrency,
+          agentBalances: {
+            alpha: walletBalances.agentA,
+            gamma: walletBalances.agentGamma,
+            treasury: walletBalances.treasury,
+          },
+        }}
       />
     </div>
   );
